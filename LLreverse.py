@@ -25,3 +25,20 @@ print("The linked list is: ",current.data," -> ",end=" ")
 while current.next is not None:
     current = current.next
     print(current.data, end=" -> " if current.next else "")
+
+current = l.head
+prev = None 
+
+while current is not None :
+    temp = current.next
+    current.next = prev
+    prev = current
+    current = temp
+
+l.head = prev 
+current = l.head 
+print ("\n the reversed linked list is " ,current.data,"->" ,end = " ")
+
+while current.next is not None :
+    current = current.next
+    print(current.data, "->",end = "->" if current.next else "")
